@@ -4,9 +4,9 @@ This directory preserves the Generative Geometry experimental sequence associate
 
 ## Scope
 
-The source-focused snapshot contains the original supplied Pilot 3 implementation and the Pilot 3b and Pilot 4–4i implementations, together with their pre-run protocols where applicable, reports, run metadata, and run logs. The original uploaded implementation is preserved separately from the strengthened Pilot 3b version.
+The source-focused snapshot contains the original supplied Pilot 3 implementation and the Pilot 3b and Pilot 4–4i implementations. Documentation coverage varies by pilot: the recovered Pilot 4h and 4i implementations do not yet have their original protocols, reports, or run metadata in the repository. See `REPRODUCTION_STATUS.md` for the current recovery and validation record.
 
-`artifact_manifest.csv` inventories the complete experimental artifact set, including raw result tables, proposal histories, candidate scores, figures, smoke-test outputs, and complete-result archives. Each record includes the file size and SHA-256 digest. Those large tables and binary artifacts are catalogued but are not included in this source-focused commit.
+The historical `artifact_manifest.csv` has not been recovered. Most original raw result tables, proposal histories, candidate scores, figures, smoke-test outputs, and complete-result archives are not included. Newly regenerated outputs must be identified as reproduction artifacts rather than represented as the original historical files.
 
 ## Experimental sequence
 
@@ -30,9 +30,16 @@ Generative Geometry provides a third experimental perspective alongside Project-
 
 ## Reproduction
 
-Each pilot directory contains its implementation and report. Later pilots may import the preceding validated implementation; retain the sibling directory layout when reproducing them. Pilots 4d–4i use the original `generative_geometry_pilot4d` through `generative_geometry_pilot4i` directory names. In particular, Pilot 4i imports Pilot 4h from `../generative_geometry_pilot4h`. Dependencies and exact software versions are recorded in the metadata files and reports.
+Retain the sibling directory layout when reproducing the sequence. Pilots 4d–4i use the original `generative_geometry_pilot4d` through `generative_geometry_pilot4i` directory names. In particular, Pilot 4i imports Pilot 4h from `../generative_geometry_pilot4h` and reads its frozen inputs from that directory. Available metadata files and reports record the original software versions and run settings.
 
-Full reproduction of the later stages requires frozen CSV inputs that are inventoried in `artifact_manifest.csv` but omitted from this source-focused bundle: Pilot 4f reads `pilot4e_search_summary.csv`, `pilot4e_raw_results.csv`, and `pilot4d_raw_results.csv`; Pilot 4g reads `pilot4f_raw_results.csv`; Pilot 4h reads `pilot4g_proposal_history.csv`, `pilot4g_search_summary.csv`, and `pilot4g_raw_results.csv`; Pilot 4i reads `pilot4h_confirmatory_fresh_candidate_scores.csv`, `pilot4h_confirmatory_fresh_selections.csv`, and `pilot4h_confirmatory_fresh_raw_results.csv`. Restore those files in the corresponding sibling directories, or supply the scripts' configurable input paths, before running the dependent stages.
+The dependent stages read the following frozen inputs:
+
+- **Pilot 4f:** `pilot4e_search_summary.csv`, `pilot4e_raw_results.csv`, and `pilot4d_raw_results.csv`.
+- **Pilot 4g:** `pilot4f_raw_results.csv`.
+- **Pilot 4h:** `pilot4g_proposal_history.csv`, `pilot4g_search_summary.csv`, and `pilot4g_raw_results.csv`.
+- **Pilot 4i:** `pilot4h_confirmatory_fresh_candidate_scores.csv`, `pilot4h_confirmatory_fresh_selections.csv`, and `pilot4h_confirmatory_fresh_raw_results.csv`.
+
+These inputs can be regenerated sequentially from the earlier implementations. Pilots 4f–4h provide configurable input paths; Pilot 4i currently requires the 4h outputs in the sibling 4h directory. A two-replicate regenerated chain through 4i has been validated, but a new full 20-replicate reproduction has not yet been completed. See `REPRODUCTION_STATUS.md` before treating any output as a reproduction of the historical record.
 
 The preserved protocols are pre-run commitments and must not be edited retrospectively to match outcomes. The reports distinguish encountered, parent-retained, output-retained, integrated, and effectively useful structure; forced exact-area inclusion in Pilot 4i is diagnostic rather than autonomous discovery.
 
